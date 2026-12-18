@@ -274,15 +274,13 @@ creatura.register_spawn_item("draconis:ice_dragon", {
 	inventory_image = "draconis_creative_egg_ice.png"
 })
 
-local spawn_egg_def = minetest.registered_items["draconis:spawn_ice_dragon"]
-
-spawn_egg_def.on_place = function(itemstack, _, pointed_thing)
-	local pos = minetest.get_pointed_thing_position(pointed_thing, true)
-	draconis.spawn_dragon(pos, "draconis:ice_dragon", false, math.random(75, 100))
-	if not creative then
-		itemstack:take_item()
-		return itemstack
+minetest.override_item("draconis:spawn_ice_dragon", {
+	on_place = function(itemstack, _, pointed_thing)
+		local pos = minetest.get_pointed_thing_position(pointed_thing, true)
+		draconis.spawn_dragon(pos, "draconis:ice_dragon", false, math.random(75, 100))
+		if not creative then
+			itemstack:take_item()
+			return itemstack
+		end
 	end
-end
-
-minetest.register_craftitem("draconis:spawn_ice_dragon", spawn_egg_def)
+})
